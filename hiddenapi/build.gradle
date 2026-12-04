@@ -1,0 +1,26 @@
+// Compile-only stubs for hidden framework APIs that the shipped APK was compiled against
+// (ActivityThread, LoadedApk, ServiceManager, system-service AIDL interfaces, ...).
+// The :lib module depends on this with compileOnly, so none of these classes are packaged;
+// at runtime the real framework classes on the boot class path are used. Every member must
+// therefore keep its exact AOSP signature.
+plugins {
+    id 'java-library'
+}
+
+def sdkDir = {
+    def props = new Properties()
+    def f = rootProject.file('local.properties')
+    if (f.exists()) {
+        f.withInputStream { props.load(it) }
+    }
+    return props.getProperty('sdk.dir') ?: System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')
+}()
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+dependencies {
+    compileOnly files("${sdkDir}/platforms/android-34/android.jar")
+}

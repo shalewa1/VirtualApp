@@ -1,0 +1,15 @@
+// Top-level build file.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // AGP 9.x is required for the cached Gradle 9.8.2 wrapper used on the build machine.
+        classpath 'com.android.tools.build:gradle:9.5.3'
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}

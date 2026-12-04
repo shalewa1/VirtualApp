@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Values taken verbatim from the resource table of Virtualapppubg_v1.1.apk. -->
+<resources>
+    <color name="bg_dark">#ff424242</color>
+    <color name="bg_elevated">#ff333333</color>
+    <color name="card_bg">#ff424242</color>
+    <color name="card_border">#ff545454</color>
+    <color name="divider_gray">#ff4f4f4f</color>
+    <color name="input_bg">#ff424242</color>
+    <color name="primary">#ffffffff</color>
+    <color name="primary_variant">#ffe5e7eb</color>
+    <color name="secondary">#ff9ca3af</color>
+</resources>
